@@ -1,0 +1,1 @@
+https://azure-ad-b2c.github.io/azureadb2ccommunity.io/docs/custom-policy-best-practices/
