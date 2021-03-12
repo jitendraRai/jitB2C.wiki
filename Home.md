@@ -1,10 +1,19 @@
 **Welcome to the jitB2C wiki!**
 Azure AD B2C custom policies
 
+
+# Policy execution
+Your relying party application calls a relying party policy. The relying party policy specifies which user journey to execute.
+A user journey defines the business logic of what a user will experience. Each user journey is a set of orchestration steps that performs a series of claims exchanges with various partners, in a consecutive order adding to the claims bag as each step completes.
+Each orchestration step calls a Technical Profile. Technical profiles provide a framework with a built-in mechanism to communicate with known Azure AD B2C components, REST APIs and Identity Providers via open standard protocols.
+An orchestration step may have one or more preconditions to determine if the orchestration step should execute during this flow or skipped.
+
+
 The underlying policy within Identity Experience Framework (IEF). 
 
 Azure AD B2C policy is comprised of and how a user experience is generated.
 With Azure AD B2C custom policies, you can do more than these sign-ups or sign-in, password reset and edit profile policies/journeys. You can create any policy you would like. Such as:
+
 •	Link and unlink a social account to local or vice versa.
 •	Allow a user to change their sign-in email address, or MFA phone number.
 •	Invite a user to Azure AD B2C.
@@ -12,10 +21,12 @@ With Azure AD B2C custom policies, you can do more than these sign-ups or sign-i
 •	Magic link - Where users can redeem an account with a link you send them or launch any custom user journey.
 •	Sign in and migrate accounts - Allows you to migrate user accounts from any legacy identity provider to Azure AD B2C just in time.
 
+
 Azure AD B2C is backed by a global, highly available, and secure cloud identity service and directory service. During policy execution, such as sign-up or sign-in, Azure AD B2C policy exchanges claim with a variety of systems, both having the ability to send and receive claims in either direction
 
 
 Sign-in with local account flow
+
 1.	The user starts their journey by opening their application and clicking on sign-in button. The user is redirected to Azure AD B2C to complete the sign-up or sign-in flow.
 2.	In this example, the user chooses to sign-in with a local account (an account that is fully managed by Azure AD B2C). The user provides their email and password. Internally, the email address is cross referenced against the signInNames user attribute.
 3.	The user clicks “Sign In”. Azure AD B2C validates the credentials provided by the user. If the user provided the correct credentials, Azure AD B2C reads various user object properties from the directory, such as display name, first name, last name and more.
@@ -27,6 +38,7 @@ Third step, Azure AD B2C reads the user object from the directory. Sending the u
 Fourth step, Azure AD B2C builds the id token and sends it back to the application.
 
 Sign-in with social account flow
+
 In a more complex scenario, when a user chooses to sign-in with a Facebook account. The user is taken to the Facebook sign-in page. After the user completes their login to Facebook a token is returned to Azure AD B2C. Azure AD B2C validates the Facebook token and reads the claims. Then reads the social account profile from the directory.
 But, in this case Azure AD B2C also invokes a REST API, to further integrate with a marketing database, sending and receiving claims from the REST API.
 B2C issues an id token back to the application.
@@ -35,6 +47,7 @@ The relying party application, also known as your Application, sends an authenti
 During the policy execution, Azure AD B2C stores the claims in a temporary memory called a “claims bag”. This is stored in real-time to be utilized for any further steps in the policy.
 
 Claim definition: -
+
 A claim provides temporary storage of data during an Azure AD B2C policy execution.
 It can store information about the user, such as first name, last name, or any other claim obtained from the user or other systems (claims exchanges).
 When the policy runs, Azure AD B2C sends and receives claims to and from internal and external parties and then sends a sub-set of these claims to your relying party application as part of the token. Claims are used in these ways:
@@ -55,6 +68,7 @@ If a claim is used as part of a page a user can interact with (self-asserted cla
 •	Predicate validation reference - A reference to a predicate validations input element, that allows you to perform a validation process to ensure that only properly formed data is entered. For more information, see Predicates.
 Claims mapping and default value
 When Azure AD B2C exchanges claims, the name of the claim used by the partner may differ from the one configured in your policy. For example, Azure AD B2C refers to the first name with givenName while Facebook uses first_name. Azure AD B2C supports mapping your partner claim name to the one configured in your Azure AD B2C policy.
+
 In the table below, we can see how various entities give different claim names to the same property.
 B2C internal name	Facebook	Google	Twitter
 issuerUserId	id	id	user_id
